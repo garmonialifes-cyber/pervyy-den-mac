@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Первый день с Mac</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg:#f7f8f2; --paper:#fff; --soft:#edf0e6; --line:#d9ddd2;
+  --ink:#202821; --muted:#505c51; --accent:#16704e; --accent-ink:#fff;
+  --focus:#16704e; --hero:#e5edde; --key:#f5f7f2;
+  font-family: system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  scroll-behavior:smooth;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg:#151b17; --paper:#1f2922; --soft:#28352c; --line:#3a4a3f;
+  --ink:#eef4ec; --muted:#bac9bd; --accent:#a2e4b7; --accent-ink:#162e20;
+  --focus:#adf2c4; --hero:#2a3a30; --key:#27332b;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--bg);color:var(--ink);line-height:1.6}
+h1,h2,h3,p {margin:0}
+h1,h2 {font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em;line-height:1}
+h1 {font-size:clamp(2.8rem,6.25vw,5.6rem)}
+h2 {font-size:clamp(2.45rem,5vw,4.6rem)}
+h3 {font-size:1.15rem;line-height:1.3}
+a {color:var(--accent);text-underline-offset:.23em}
+button,input {font:inherit}
+button {cursor:pointer;color:inherit}
+button:disabled {cursor:default;opacity:.6}
+:focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+a,button {touch-action:manipulation}
+[hidden] {display:none!important}
+section {scroll-margin-top:90px}
+.wrap {width:min(1220px,calc(100% - 64px));margin-inline:auto}
+.site-head {position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.head-inner {min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand {display:inline-flex;align-items:center;gap:10px;color:var(--ink);white-space:nowrap;text-decoration:none;font-weight:720}
+.brand i {font:500 1.24rem/1 system-ui;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--accent);color:var(--accent-ink)}
+nav {display:flex;gap:25px}
+nav a {text-decoration:none;color:var(--muted);font-size:.9rem;font-weight:600}
+nav a:hover,.text-link:hover {text-decoration:underline;color:var(--accent)}
+.icon-button {background:var(--paper);border:1px solid var(--line);border-radius:12px;min-width:44px;min-height:44px;font-size:1.3rem}
+.icon-button:hover,.choice:hover,.subtle:hover {border-color:var(--accent);background:var(--soft)}
+:is(button,.primary):active {transform:translateY(2px)}
+.hero {margin-top:32px;min-height:495px;border-radius:32px;background:var(--hero);display:grid;grid-template-columns:1.02fr 1fr;align-items:center;gap:28px;padding:clamp(32px,5vw,70px);overflow:hidden}
+.hero-copy p {color:var(--muted);max-width:29ch;font-size:1.16rem;margin:23px 0 26px}
+.primary {display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:50px;padding:10px 21px;border-radius:12px;border:1px solid transparent;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700}
+.primary:hover {filter:brightness(.9)}
+.laptop {min-width:0;position:relative;padding:0 0 10px;max-width:510px;width:100%;margin-inline:auto}
+.lid {width:88%;margin:auto;padding:8px;border:1px solid #56615a;background:#1e2923;border-radius:17px 17px 5px 5px;box-shadow:0 18px 48px #142e232b}
+.screen {position:relative;aspect-ratio:16/10;isolation:isolate;overflow:hidden;border-radius:10px 10px 3px 3px;background:#83c3a0;background:radial-gradient(ellipse at 87% -9%,#eff5b6 2%,#cae6a7 34%,transparent 68%),linear-gradient(145deg,#729f79,#3a8a75 67%,#205f57)}
+.screen:before,.screen:after {content:"";position:absolute;z-index:-1;background:#b2dfac70;width:130%;height:90%;top:52%;left:-12%;border-radius:48%;transform:rotate(-24deg)}
+.screen:after {left:28%;top:48%;background:#28655788;transform:rotate(-35deg)}
+.menu-line {height:24px;background:#f7fae2b0;display:flex;justify-content:space-between;padding:0 8px;align-items:center;color:#1c3b2c;font-size:.66rem;font-weight:700}
+.screen-window {background:#f8fbf4;position:absolute;top:22%;left:15%;right:15%;height:54%;border-radius:12px;display:grid;grid-template-columns:1fr 2fr;color:#254235;box-shadow:0 12px 25px #24453643;overflow:hidden}
+.window-side {background:#e6eee2;padding:12px 9px;font-size:clamp(.5rem,1vw,.72rem);font-weight:650}
+.window-side span {display:block;margin-top:9px}
+.window-main {display:grid;place-content:center;text-align:center;font-size:clamp(.52rem,1.1vw,.8rem);font-weight:700}
+.folder-art {width:42px;height:27px;background:#78b894;border-radius:4px;position:relative;margin:0 auto 6px}
+.folder-art:before {content:"";position:absolute;left:0;top:-6px;width:21px;height:8px;border-radius:4px 4px 0 0;background:#78b894}
+.dock-art {display:flex;gap:5px;position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:#e6f6dca8;border-radius:8px;padding:4px 6px}
+.dock-art span {width:clamp(15px,2.4vw,26px);aspect-ratio:1;border-radius:5px;background:#285e54;color:white;display:grid;place-items:center;font-size:.7rem;line-height:1}
+.dock-art span:nth-child(2) {background:#36688b}
+.dock-art span:nth-child(3) {background:#8a4c2d}
+.dock-art span:nth-child(4) {background:#46624b}
+.base {height:14px;background:linear-gradient(#d7e0d9 12%,#93a49a 42%,#62766b 88%);border-radius:2px 2px 60% 60%;position:relative}
+.base:before {content:"";width:20%;height:5px;background:#96a79d;position:absolute;left:40%;border-radius:0 0 10px 10px}
+.cap {position:absolute;right:5%;bottom:-13px;box-shadow:0 6px 16px #233e2921;transform:rotate(8deg);color:var(--ink);background:var(--paper);padding:4px 15px;border-radius:10px;font:500 1.8rem/1.4 system-ui;border:1px solid var(--line)}
+.section {padding:70px 0;border-bottom:1px solid var(--line)}
+.intro {max-width:63ch;margin:15px 0 24px;color:var(--muted)}
+.panel {border:1px solid var(--line);background:var(--paper);border-radius:22px}
+.workbench {display:grid;grid-template-columns:285px minmax(0,1fr);overflow:hidden}
+.selector {padding:14px;border-right:1px solid var(--line);display:grid;gap:5px;align-content:start}
+.choice {border:1px solid transparent;background:transparent;border-radius:12px;padding:12px 14px;min-height:49px;text-align:left;font-weight:650}
+.choice[aria-pressed=true] {background:var(--soft);color:var(--accent);border-color:var(--line)}
+.choice b {display:inline-block;min-width:29px;color:var(--accent)}
+.practice {padding:25px 30px;min-width:0}
+.practice p {margin:9px 0;color:var(--muted)}
+.gesture-area {margin-top:16px;border:1px dashed var(--accent);border-radius:15px;background:var(--soft);padding:12px;min-height:130px;display:grid;place-items:center;text-align:center}
+.target,.subtle {border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:8px 14px;min-height:44px;font-weight:660}
+.target:hover {border-color:var(--accent)}
+.scroll-demo {width:100%;height:104px;overflow:auto;overscroll-behavior:contain;text-align:left;padding:8px 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.scroll-demo p {margin:0;padding:11px 0;border-bottom:1px solid var(--line)}
+.scroll-demo p:last-child {border-bottom:0}
+.drag-zone {display:flex;align-items:center;gap:12px;justify-content:space-around;width:100%}
+.drag-zone .target[data-drag] {touch-action:none;cursor:grab}
+.drag-zone .target[data-drag][aria-pressed=true] {border-color:var(--accent)}
+.drag-zone .target[data-drag]:active {cursor:grabbing}
+.drop {border-style:dashed}
+.drop[data-over] {background:var(--accent);color:var(--accent-ink)}
+.status {min-height:1.6em;color:var(--accent)!important;font-weight:650}
+.get-hint {font-size:.9rem}
+.gesture-demo {display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:stretch;margin-top:16px}
+.gesture-demo .gesture-area {margin-top:0}
+.pad-art {position:relative;display:grid;place-items:center;border:1px solid var(--line);border-radius:15px;background:var(--key);overflow:hidden}
+.pad-fingers {display:flex;gap:5px}
+.pad-fingers i {width:15px;height:22px;border-radius:11px;background:var(--accent);opacity:.84}
+.pad-art[data-action=click] i:first-child {animation:tap 1.6s ease-in-out 2}
+.pad-art[data-action=double] i:first-child {animation:tap .47s ease-in-out 4}
+.pad-art[data-action=context] .pad-fingers {animation:tap 1.6s ease-in-out 2}
+.pad-art[data-action=scroll] .pad-fingers {animation:swipe 1.5s ease-in-out 2}
+.pad-art[data-action=drag] .pad-fingers {animation:carry 1.5s ease-in-out 2}
+.pad-art:not([data-action=context],[data-action=scroll]) i:nth-child(2) {display:none}
+@keyframes tap {50% {transform:scale(.73);opacity:.48}}
+@keyframes swipe {0%,100% {transform:translateY(8px)} 65% {transform:translateY(-13px)}}
+@keyframes carry {0%,100% {transform:translateX(-10px)} 65% {transform:translateX(15px)}}
+.practice[data-gesture-active=context] .gesture-demo {grid-template-columns:minmax(150px,1fr) minmax(0,2fr)}
+.practice[data-gesture-active=context] .pad-art {min-height:144px}
+.practice[data-gesture-active=context] .pad-fingers {gap:12px}
+.practice[data-gesture-active=context] .pad-fingers i {width:27px;height:42px;border-radius:15px;outline:1px solid var(--accent);outline-offset:4px}
+.pad-caption {position:absolute;inset:auto 8px 8px;text-align:center;color:var(--muted);font-size:.85rem}
+.practice[data-gesture-active=context] .gesture-area {display:block;text-align:left}
+.context-demo {display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(160px,.8fr);gap:10px}
+.demo-actions {display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.demo-actions .target {width:100%;text-align:left}
+.quiet-button {border:0;background:transparent;color:var(--accent);text-decoration:underline;text-underline-offset:.2em;padding:5px 0;min-height:44px;text-align:left}
+.quiet-button:hover {text-decoration-thickness:2px}
+.demo-menu {display:grid;align-content:start;gap:2px;border:1px solid var(--line);border-radius:11px;padding:5px;background:var(--paper)}
+.demo-menu button {border:0;border-radius:6px;background:transparent;min-height:44px;padding:5px 10px;text-align:left}
+.demo-menu button:hover {background:var(--soft);color:var(--accent)}
+.demo-menu-slot {min-height:102px}
+.js-only {display:none}
+.js .js-only {display:block}
+.map {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px}
+.map-tool {padding:22px}
+.map-buttons {display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.map-buttons .choice {font-size:.93rem;padding:9px 12px;min-height:44px}
+.reference-list {padding:0 23px}
+details {border-bottom:1px solid var(--line);padding:0 0 12px}
+details:last-child {border-bottom:0}
+summary {cursor:pointer;font-weight:680;padding:13px 0 2px}
+details p {color:var(--muted);margin:7px 0 2px}
+.windows {display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.dot {display:inline-flex;align-items:center;gap:6px}
+.dot:before {content:"";height:11px;width:11px;border-radius:50%;background:var(--dot)}
+kbd {white-space:nowrap;display:inline-block;border:1px solid var(--line);border-bottom-width:3px;background:var(--key);border-radius:7px;color:var(--ink);font:650 .92em/1.3 system-ui;padding:3px 7px}
+.keys-grid {display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.shortcut-list {display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:0}
+.shortcut-list div {padding:9px 0;border-bottom:1px solid var(--line)}
+.shortcut-list dt {margin-bottom:5px}
+.shortcut-list dd {margin:0;color:var(--muted);font-size:.92rem}
+.keytrainer {padding:22px}
+.keytrainer p {margin:9px 0;color:var(--muted)}
+.keytrainer input,.file-app input {width:100%;min-height:45px;padding:8px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.keytrainer label,.file-app label {display:block;font-weight:650;margin:12px 0 6px}
+.keys-shape {display:flex;gap:5px;margin:12px 0;align-items:flex-end}
+.keys-shape kbd:nth-child(3) {background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.space-key {flex:1;text-align:center}
+.file-grid {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:25px;align-items:start}
+.steps {margin:0;padding-left:1.5em}
+.steps li {padding:0 0 13px .35em}
+.steps li::marker {color:var(--accent);font-weight:750}
+.file-app {padding:22px}
+.file-app p {margin:7px 0;color:var(--muted)}
+.file-app form {margin-top:12px}
+.file-app form button,.file-app form a {margin-top:12px}
+.file-options {display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.file-options button {font-size:.88rem}
+.columns {display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.columns article {padding:24px}
+.columns ul {margin:8px 0 0;padding-left:1.2em}
+.columns li {margin-top:8px}
+.sources {display:flex;gap:6px 21px;flex-wrap:wrap;margin-top:10px;font-size:.93rem}
+footer {padding:28px 0 38px}
+footer p {margin:5px 0;color:var(--muted)}
+@media(max-width:900px) {
+  .wrap {width:calc(100% - 36px)}
+  nav {gap:12px}
+  .hero {min-height:0;padding:42px 32px}
+  .workbench {grid-template-columns:218px minmax(0,1fr)}
+  .practice[data-gesture-active=context] .gesture-demo {grid-template-columns:1fr}
+}
+@media(max-width:740px) {
+  .wrap {width:calc(100% - 28px)}
+  .head-inner {min-height:60px;flex-wrap:wrap;gap:0 10px;padding-top:8px}
+  nav {order:3;width:100%;overflow-x:auto;white-space:nowrap;gap:16px;padding:2px 0 6px}
+  nav a {display:inline-flex;align-items:center;min-height:36px}
+  section {scroll-margin-top:111px}
+  .hero {grid-template-columns:1fr;gap:27px;margin-top:16px;border-radius:24px;padding:31px 24px 40px}
+  h1 {font-size:clamp(3rem,11vw,4.2rem)}
+  .hero-copy p {margin:16px 0 20px;font-size:1rem}
+  .laptop {max-width:390px}
+  .section {padding:46px 0}
+  .workbench,.map,.keys-grid,.file-grid,.columns {grid-template-columns:1fr}
+  .selector {display:flex;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:9px}
+  .selector .choice {padding:7px 8px;min-height:44px;font-size:.88rem}
+  .selector .choice b {min-width:18px}
+  .practice,.keytrainer,.file-app {padding:18px}
+  .gesture-demo {grid-template-columns:62px minmax(0,1fr)}
+  .practice[data-gesture-active=context] .pad-art {min-height:115px}
+  .context-demo {grid-template-columns:1fr}
+  .demo-menu-slot {min-height:0}
+}
+@media(prefers-reduced-motion:reduce) {
+  :root {scroll-behavior:auto}
+  .pad-art .pad-fingers,.pad-art .pad-fingers i {animation:none!important}
+}
+</style>
+<script>
+document.documentElement.classList.add('js');
+try {
+  const theme = localStorage.getItem('first-mac-theme');
+  document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+} catch {
+  document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+</script>
+</head>
+<body id="top">
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top"><i aria-hidden="true">⌘</i> Первый день с Mac</a>
+    <nav aria-label="Разделы">
+      <a href="#trackpad">Трекпад</a><a href="#desktop">Рабочий стол</a><a href="#keys">Клавиши</a><a href="#files">Файлы</a><a href="#tips">Памятка</a>
+    </nav>
+    <button class="icon-button" id="theme" type="button" aria-label="Переключить тему" title="Переключить тему">☾</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div class="hero-copy">
+      <h1>Первый день<br> с Mac</h1>
+      <p>Освойте трекпад, найдите нужные кнопки и сохраните свой первый файл.</p>
+      <a class="primary" href="#trackpad">Начать с трекпада <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="laptop" aria-hidden="true">
+      <div class="lid"><div class="screen">
+        <div class="menu-line"><span>⌘ &nbsp; Finder</span><span>Рабочий стол</span></div>
+        <div class="screen-window"><div class="window-side">Finder<span>Документы</span><span>Загрузки</span></div><div class="window-main"><div class="folder-art"></div>Мои файлы</div></div>
+        <div class="dock-art"><span>⌂</span><span>◎</span><span>✎</span><span>⚙</span></div>
+      </div></div>
+      <div class="base"></div><div class="cap">⌘</div>
+    </div>
+  </div>
+
+  <section class="section" id="trackpad">
+    <h2>Трекпад вместо мыши</h2>
+    <p class="intro">Трекпад находится под клавиатурой. Проведите по нему одним пальцем, чтобы переместить указатель, затем выберите упражнение.</p>
+    <div class="panel workbench">
+      <div class="selector" aria-label="Действия на трекпаде">
+        <button type="button" class="choice" data-gesture="click" aria-pressed="true"><b>↖</b> Один щелчок</button>
+        <button type="button" class="choice" data-gesture="double" aria-pressed="false"><b>↗</b> Двойной щелчок</button>
+        <button type="button" class="choice" data-gesture="context" aria-pressed="false"><b aria-hidden="true">••</b> Щелчок двумя пальцами</button>
+        <button type="button" class="choice" data-gesture="scroll" aria-pressed="false"><b>↕</b> Прокрутка</button>
+        <button type="button" class="choice" data-gesture="drag" aria-pressed="false"><b>↦</b> Перетаскивание</button>
+      </div>
+      <div class="practice">
+        <h3 id="gesture-name">Один щелчок</h3>
+        <p id="gesture-text">Наведите указатель на кнопку и нажмите на трекпад одним пальцем. Чтобы хватало лёгкого касания, включите «Касание для нажатия».</p>
+        <div class="gesture-demo">
+          <div class="pad-art" id="pad-art" aria-hidden="true">
+            <span class="pad-fingers"><i></i><i></i></span>
+            <span class="pad-caption" id="pad-caption" hidden>Два пальца рядом</span>
+          </div>
+          <div class="gesture-area" id="gesture-zone"></div>
+        </div>
+        <p class="status" role="status" id="gesture-status"></p>
+        <p class="get-hint" id="gesture-help" hidden>Если меню не появилось, удерживайте <kbd>⌃ Control</kbd> и щёлкните одним пальцем. Жест можно включить в настройках трекпада, в пункте «Вспомогательное нажатие».</p>
+        <p class="get-hint">Настроить жесты можно через меню  → «Системные настройки» → «Трекпад». Там же есть демонстрации дополнительных жестов.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="desktop">
+    <h2>Где что находится</h2>
+    <p class="intro">Вверху экрана находится строка меню. Когда вы переходите между приложениями, её команды меняются.</p>
+    <div class="map">
+      <div class="panel map-tool">
+        <div class="map-buttons" aria-label="Что найти на Mac">
+          <button type="button" class="choice" data-map="apple" aria-pressed="true">Меню </button>
+          <button type="button" class="choice" data-map="dock" aria-pressed="false">Dock</button>
+          <button type="button" class="choice" data-map="finder" aria-pressed="false">Finder</button>
+          <button type="button" class="choice" data-map="spotlight" aria-pressed="false">Spotlight</button>
+        </div>
+        <h3 id="map-name">Меню </h3>
+        <p id="map-text">Нажмите логотип Apple в левом верхнем углу. Отсюда открываются «Системные настройки» и команды сна, перезагрузки и выключения.</p>
+      </div>
+      <div class="panel reference-list">
+        <details open>
+          <summary>Кнопки в углу окна</summary>
+          <div class="windows"><span class="dot" style="--dot:#e15b56">Закрыть</span><span class="dot" style="--dot:#d7a134">Свернуть</span><span class="dot" style="--dot:#42a76e">На весь экран</span></div>
+          <p>Свёрнутое окно можно вернуть из Dock. Чтобы выйти из полноэкранного режима, подведите указатель к верхнему краю и снова нажмите зелёную кнопку.</p>
+        </details>
+        <details><summary>Закрыть окно или завершить программу?</summary><p><kbd>⌘ W</kbd> закрывает окно или вкладку. <kbd>⌘ Q</kbd> завершает активное приложение. Точка под значком в Dock показывает, что приложение открыто.</p></details>
+        <details><summary>Как переключаться между приложениями?</summary><p>Нажмите значок нужного приложения в Dock. С клавиатуры удерживайте <kbd>⌘</kbd> и нажимайте <kbd>Tab</kbd>, пока не появится нужное приложение, затем отпустите <kbd>⌘</kbd>.</p></details>
+        <details><summary>Где подключить Wi‑Fi?</summary><p>Нажмите значок Wi‑Fi в верхней строке или откройте «Системные настройки» → «Wi-Fi». Выберите свою сеть и введите пароль, если Mac его запросит.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="keys">
+    <h2>Клавиши на каждый день</h2>
+    <p class="intro">Клавиша <kbd>⌘ Command</kbd> рядом с пробелом. Удерживайте её, нажмите нужную букву и отпустите обе.</p>
+    <div class="keys-grid">
+      <dl class="shortcut-list">
+        <div><dt><kbd>⌘ C</kbd></dt><dd>Копировать выбранное</dd></div>
+        <div><dt><kbd>⌘ V</kbd></dt><dd>Вставить скопированное</dd></div>
+        <div><dt><kbd>⌘ Z</kbd></dt><dd>Отменить последнее действие</dd></div>
+        <div><dt><kbd>⌘ S</kbd></dt><dd>Сохранить документ</dd></div>
+        <div><dt><kbd>⌘ Пробел</kbd></dt><dd>Поиск Spotlight</dd></div>
+        <div><dt><kbd>⌃ Control + Пробел</kbd></dt><dd>Сменить раскладку, если добавлены языки</dd></div>
+        <div><dt><kbd>⇧ ⌘ 4</kbd></dt><dd>Выбрать область для снимка экрана. ⇧ означает Shift.</dd></div>
+        <div><dt><kbd>Пробел</kbd> в Finder</dt><dd>Быстро посмотреть выбранный файл</dd></div>
+      </dl>
+      <div class="panel keytrainer">
+        <h3>Скопируйте и вставьте фразу</h3>
+        <div class="keys-shape" aria-label="Пробел и соседние клавиши">
+          <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd class="space-key">Пробел</kbd><kbd>⌘</kbd>
+        </div>
+        <ol class="steps">
+          <li>Нажмите поле «Исходная фраза», затем <kbd>⌘ A</kbd>, чтобы выделить весь текст.</li>
+          <li>Нажмите <kbd>⌘ C</kbd>, затем щёлкните по полю «Вставьте фразу» и нажмите <kbd>⌘ V</kbd>.</li>
+        </ol>
+        <label for="copy-source">Исходная фраза</label><input id="copy-source" value="Мой первый день с Mac" readonly>
+        <label for="copy-target">Вставьте фразу</label><input id="copy-target" autocomplete="off">
+        <p class="status" role="status" id="copy-status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="files">
+    <h2>Сохраните первый файл</h2>
+    <p class="intro">Когда сохраняете документ, запомните его имя и папку. Finder покажет, где он лежит, а Spotlight поможет найти по имени.</p>
+    <div class="file-grid">
+      <ol class="steps">
+        <li>На своём Mac нажмите <kbd>⌘ Пробел</kbd>, наберите <strong>TextEdit</strong> и нажмите <kbd>Return ↵</kbd>. Если появится окно выбора файлов, нажмите «Новый документ» или <kbd>⌘ N</kbd>.</li>
+        <li>Напишите фразу «Это мой первый файл» и нажмите <kbd>⌘ S</kbd>.</li>
+        <li>Введите имя «Проба Mac». В окне сохранения выберите папку «Документы» и нажмите «Сохранить». Если папки не видны, разверните окно стрелкой рядом с полем имени. Папку «Документы» также можно открыть сочетанием <kbd>⇧ ⌘ O</kbd>.</li>
+        <li>Нажмите <kbd>⌘ W</kbd>, чтобы закрыть документ. В Dock нажмите сине-белый значок Finder, слева выберите «Документы» и дважды щёлкните по «Проба Mac», чтобы открыть файл снова. Если папки нет слева, выберите «Переход» → «Документы» в строке меню Finder.</li>
+      </ol>
+      <div class="panel file-app js-only">
+        <h3>Практика с «Загрузками»</h3>
+        <p>Скачайте пробный текст. Затем посмотрите, где браузер сохранил его на вашем Mac.</p>
+        <form id="download-form">
+          <label for="practice-name">Имя пробного файла</label>
+          <input id="practice-name" value="Тренировка Mac" required maxlength="60" autocomplete="off">
+          <button class="primary" type="submit">Скачать пробный файл <span aria-hidden="true">↓</span></button>
+        </form>
+        <p id="download-status" class="status" role="status"></p>
+        <p><strong>Какую папку проверить первой?</strong></p>
+        <div class="file-options">
+          <button class="subtle" type="button" data-folder="documents">Документы</button>
+          <button class="subtle" type="button" data-folder="downloads">Загрузки</button>
+          <button class="subtle" type="button" data-folder="trash">Корзина</button>
+        </div>
+        <p class="status" id="folder-status" role="status"></p>
+      </div>
+    </div>
+    <div class="panel reference-list">
+      <details><summary>Файл не находится</summary><p>Нажмите <kbd>⌘ Пробел</kbd> и введите часть имени. Для скачанного файла откройте список загрузок в браузере и найдите команду показа файла в Finder.</p></details>
+      <details><summary>Как сделать папку для своих файлов?</summary><p>Откройте нужное место в Finder. Нажмите <kbd>⇧ ⌘ N</kbd>, задайте имя новой папки и нажмите <kbd>Return ↵</kbd>.</p></details>
+      <details><summary>Где лежат файлы из iCloud?</summary><p>Откройте «iCloud Drive» в боковом меню Finder. Если включена синхронизация «Рабочего стола» и «Документов», эти папки тоже могут отображаться в iCloud Drive.</p></details>
+    </div>
+  </section>
+
+  <section class="section" id="tips">
+    <h2>Что удобно и где придётся привыкнуть</h2>
+    <div class="columns" style="margin-top:24px">
+      <article class="panel">
+        <h3>Что пригодится сразу</h3>
+        <ul>
+          <li><strong>Трекпад.</strong> Щелчки, прокрутка и перетаскивание работают без мыши.</li>
+          <li><strong>Быстрый просмотр.</strong> Выберите файл в Finder и нажмите пробел. Удобно для фото и PDF.</li>
+          <li><strong>AirDrop.</strong> Передавайте файлы между совместимыми устройствами Apple поблизости.</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h3>Что может удивить</h3>
+        <ul>
+          <li><strong>Сочетания другие.</strong> Если привыкли к Windows, попробуйте <kbd>⌘ C</kbd> и <kbd>⌘ V</kbd> вместо Ctrl с теми же буквами.</li>
+          <li><strong>Разъёмы зависят от модели.</strong> Для флешки со старым прямоугольным USB может понадобиться переходник.</li>
+          <li><strong>Программы для Windows.</strong> Для привычной программы проверьте, есть ли версия для macOS или веб-версия.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <h3>Справка Apple</h3>
+  <div class="sources">
+    <a href="https://support.apple.com/ru-ru/guide/mac-pro/apd1f14ec646/mac">Первые шаги на Mac</a>
+    <a href="https://support.apple.com/ru-ru/102482">Жесты</a>
+    <a href="https://support.apple.com/ru-ru/guide/mac-help/mchlp1226/mac">Настройки трекпада</a>
+    <a href="https://support.apple.com/ru-ru/102650">Сочетания клавиш</a>
+    <a href="https://support.apple.com/ru-ru/guide/mac-help/mchlp2605/mac">Finder</a>
+    <a href="https://support.apple.com/ru-ru/guide/textedit/welcome/mac">TextEdit</a>
+  </div>
+  <p>Названия и расположение некоторых настроек могут отличаться в зависимости от версии macOS.</p>
+</footer>
+<script>
+const byId = (id) => document.getElementById(id);
+const themeButton = byId('theme');
+
+function updateThemeButton() {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  const label = isDark ? 'Включить светлую тему' : 'Включить тёмную тему';
+  themeButton.textContent = isDark ? '☀' : '☾';
+  themeButton.setAttribute('aria-label', label);
+  themeButton.title = label;
+}
+updateThemeButton();
+themeButton.addEventListener('click', () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('first-mac-theme', root.dataset.theme); } catch {}
+  updateThemeButton();
+});
+
+const gestureZone = byId('gesture-zone');
+const gestureStatus = byId('gesture-status');
+const gestures = {
+  click: {
+    title:'Один щелчок',
+    text:'Наведите указатель на кнопку и нажмите на трекпад одним пальцем. Чтобы хватало лёгкого касания, включите «Касание для нажатия».',
+    markup:'<button class="target" type="button">Щёлкните здесь</button>'
+  },
+  double: {
+    title:'Двойной щелчок',
+    text:'Быстро нажмите дважды одним пальцем в одном месте. В Finder так открываются файлы и папки.',
+    markup:'<button class="target" type="button">Открыть папку</button>'
+  },
+  context: {
+    title:'Щелчок двумя пальцами',
+    text:'Наведите указатель на «Учебный файл». Поставьте указательный и средний пальцы рядом на трекпад и нажмите обоими одновременно один раз. Откроется список действий с файлом. Так на Mac работает правый щелчок.',
+    markup:`<div class="context-demo">
+      <div class="demo-actions">
+        <button class="target" type="button" aria-expanded="false" aria-controls="demo-menu">Учебный файл</button>
+        <button class="quiet-button" type="button" data-show-menu>Показать пример меню</button>
+      </div>
+      <div class="demo-menu-slot">
+        <div class="demo-menu" id="demo-menu" role="group" aria-label="Действия с учебным файлом" hidden>
+          <button type="button" data-action="open">Открыть</button>
+          <button type="button" data-action="rename">Переименовать</button>
+        </div>
+      </div>
+    </div>`
+  },
+  scroll: {
+    title:'Прокрутка двумя пальцами',
+    text:'Наведите указатель на поле и проведите двумя пальцами по трекпаду. Пролистайте список до последней строки.',
+    markup:'<div class="scroll-demo" tabindex="0" aria-label="Список для прокрутки"><p>Первый шаг. Положите два пальца рядом.</p><p>Второй шаг. Двигайте пальцами вместе.</p><p>Если список идёт в другую сторону, поменяйте направление движения.</p><p>Вы в конце списка.</p></div>'
+  },
+  drag: {
+    title:'Перетаскивание',
+    text:'Нажмите на «Файл», удерживайте нажатие и ведите указатель к «Папке». Отпустите над папкой. Можно удерживать нажатие большим пальцем, а двигать указатель другим.',
+    markup:'<div class="drag-zone"><button type="button" class="target" data-drag draggable="true" aria-pressed="false">Файл</button><span aria-hidden="true">→</span><button type="button" class="target drop">Папка</button></div>'
+  }
+};
+
+function selectButton(group, selected) {
+  document.querySelectorAll(group).forEach((button) => {
+    button.setAttribute('aria-pressed', String(button === selected));
+  });
+}
+
+function enableDrag() {
+  const file = gestureZone.querySelector('[data-drag]');
+  const folder = gestureZone.querySelector('.drop');
+  let origin;
+  let dragging = false;
+  const finish = () => {
+    gestureStatus.textContent = 'Файл помещён в папку.';
+    file.setAttribute('aria-pressed','false');
+  };
+  file.addEventListener('click', (event) => {
+    file.setAttribute('aria-pressed','true');
+    gestureStatus.textContent = 'Файл выбран. Нажмите «Папка».';
+    if (event.detail === 0) folder.focus();
+  });
+  folder.addEventListener('click', () => {
+    if (file.getAttribute('aria-pressed') === 'true') finish();
+    else gestureStatus.textContent = 'Выберите «Файл» или перетащите его сюда.';
+  });
+  file.addEventListener('dragstart', (event) => {
+    dragging = true;
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('text/plain','Учебный файл');
+  });
+  file.addEventListener('dragend', () => {
+    dragging = false;
+    folder.removeAttribute('data-over');
+  });
+  folder.addEventListener('dragover', (event) => {
+    if (!dragging) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'move';
+    folder.setAttribute('data-over','');
+  });
+  folder.addEventListener('dragleave', () => folder.removeAttribute('data-over'));
+  folder.addEventListener('drop', (event) => {
+    if (!dragging) return;
+    event.preventDefault();
+    finish();
+    folder.removeAttribute('data-over');
+  });
+  file.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' || event.button !== 0 || origin) return;
+    origin = {x:event.clientX, y:event.clientY, id:event.pointerId};
+    file.setPointerCapture(event.pointerId);
+  });
+  function isOverFolder(event) {
+    const rect = folder.getBoundingClientRect();
+    return event.clientX >= rect.left && event.clientX <= rect.right &&
+      event.clientY >= rect.top && event.clientY <= rect.bottom;
+  }
+  file.addEventListener('pointermove', (event) => {
+    if (!origin || event.pointerId !== origin.id) return;
+    file.style.transform = 'translate(' + (event.clientX - origin.x) + 'px,' + (event.clientY - origin.y) + 'px)';
+    file.style.position = 'relative';
+    file.style.zIndex = '1';
+    folder.toggleAttribute('data-over', isOverFolder(event));
+  });
+  file.addEventListener('pointerup', (event) => {
+    if (!origin || event.pointerId !== origin.id) return;
+    if (isOverFolder(event)) finish();
+  });
+  file.addEventListener('lostpointercapture', () => {
+    origin = undefined;
+    file.removeAttribute('style');
+    folder.removeAttribute('data-over');
+  });
+}
+
+function showGesture(button) {
+  const name = button.dataset.gesture;
+  const gesture = gestures[name];
+  selectButton('[data-gesture]', button);
+  byId('gesture-name').textContent = gesture.title;
+  byId('gesture-text').textContent = gesture.text;
+  byId('pad-art').dataset.action = name;
+  byId('pad-caption').hidden = name !== 'context';
+  gestureZone.closest('.practice').dataset.gestureActive = name;
+  byId('gesture-help').hidden = name !== 'context';
+  gestureStatus.textContent = '';
+  gestureZone.innerHTML = gesture.markup;
+  const target = gestureZone.querySelector('.target');
+
+  if (name === 'click') {
+    target.addEventListener('click', () => { gestureStatus.textContent = 'Щелчок получился.'; });
+  }
+  if (name === 'double') {
+    const open = () => { gestureStatus.textContent = 'Папка открыта.'; };
+    target.addEventListener('dblclick', open);
+    target.addEventListener('click', (event) => {
+      if (event.detail === 0) open();
+      if (event.detail === 1) gestureStatus.textContent = 'Один щелчок выделяет. Для открытия нажмите дважды быстро.';
+    });
+  }
+  if (name === 'context') {
+    const menu = byId('demo-menu');
+    const closeMenu = () => {
+      menu.hidden = true;
+      target.setAttribute('aria-expanded','false');
+    };
+    const showMenu = (message) => {
+      menu.hidden = false;
+      target.setAttribute('aria-expanded','true');
+      gestureStatus.textContent = message;
+    };
+    const open = () => showMenu('Готово. Это меню действий. Выберите «Открыть» или «Переименовать».');
+    target.addEventListener('contextmenu', (event) => { event.preventDefault(); open(); });
+    target.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.detail === 0) {
+        open();
+        return;
+      }
+      closeMenu();
+      gestureStatus.textContent = 'Обычный щелчок выбирает файл. Для меню нажмите двумя пальцами.';
+    });
+    gestureZone.querySelector('[data-show-menu]').addEventListener('click', () => {
+      showMenu('Так выглядит меню, которое открывает щелчок двумя пальцами.');
+    });
+    menu.addEventListener('click', (event) => {
+      const choice = event.target.closest('[data-action]');
+      if (!choice) return;
+      closeMenu();
+      target.focus();
+      gestureStatus.textContent = choice.dataset.action === 'open'
+        ? '«Открыть» покажет содержимое выбранного файла.'
+        : '«Переименовать» позволит изменить имя выбранного файла.';
+    });
+  }
+  if (name === 'scroll') {
+    const scroller = gestureZone.querySelector('.scroll-demo');
+    scroller.addEventListener('scroll', () => {
+      if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 3) {
+        gestureStatus.textContent = 'Прокрутка получилась.';
+      }
+    });
+  }
+  if (name === 'drag') enableDrag();
+}
+
+document.querySelectorAll('[data-gesture]').forEach((button) => {
+  button.addEventListener('click', () => showGesture(button));
+});
+showGesture(document.querySelector('[data-gesture]'));
+
+const places = {
+  apple:['Меню ','Нажмите логотип Apple в левом верхнем углу. Отсюда открываются «Системные настройки» и команды сна, перезагрузки и выключения.'],
+  dock:['Dock','Это панель значков приложений, обычно внизу экрана. Если панель скрыта, подведите указатель к краю, где она расположена. Для запуска приложения в Dock достаточно одного щелчка.'],
+  finder:['Finder','Нажмите сине-белый значок с лицом в Dock. Слева в окне вы увидите места для файлов, например «Документы» и «Загрузки».'],
+  spotlight:['Spotlight','Нажмите лупу в строке меню или клавиши ⌘ и пробел. Введите имя приложения или часть имени файла. Когда нужный результат выделен, нажмите Return ↵.']
+};
+document.querySelectorAll('[data-map]').forEach((button) => {
+  button.addEventListener('click', () => {
+    selectButton('[data-map]', button);
+    const [title, description] = places[button.dataset.map];
+    byId('map-name').textContent = title;
+    byId('map-text').textContent = description;
+  });
+});
+
+byId('copy-target').addEventListener('input', (event) => {
+  const value = event.target.value.trim();
+  byId('copy-status').textContent = value === byId('copy-source').value
+    ? 'Фраза на месте.'
+    : value ? 'Сравните текст с исходной фразой.' : '';
+});
+
+byId('download-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const name = byId('practice-name').value.trim().replace(/[<>:"/\\|?*]/g, '-');
+  if (!name || /^\.+$/.test(name)) {
+    byId('download-status').textContent = 'Введите имя файла, например «Тренировка Mac».';
+    byId('practice-name').focus();
+    return;
+  }
+  const filename = name.toLowerCase().endsWith('.txt') ? name : name + '.txt';
+  const url = URL.createObjectURL(new Blob(['Это учебный файл со страницы «Первый день с Mac».\n'], {type:'text/plain;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.hidden = true;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  byId('download-status').textContent = 'Проверьте загрузку «' + filename + '» в браузере.';
+});
+
+const folderAnswers = {
+  downloads:'Да, Finder → «Загрузки». Если браузер спросил, куда сохранить файл, откройте выбранную папку.',
+  documents:'В «Документах» лежит то, что вы сохранили туда. Для скачанного файла сначала проверьте «Загрузки».',
+  trash:'В Корзине лежат удалённые файлы. Скачанный файл сначала ищите в «Загрузках».'
+};
+document.querySelectorAll('[data-folder]').forEach((button) => {
+  button.addEventListener('click', () => {
+    byId('folder-status').textContent = folderAnswers[button.dataset.folder];
+  });
+});
+</script>
+</body>
+</html>
